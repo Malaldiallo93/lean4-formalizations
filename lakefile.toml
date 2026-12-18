@@ -1,0 +1,31 @@
+name = "lean4-formalizations"
+version = "0.1.0"
+defaultTargets = ["Basics", "NumberTheory", "Analysis", "Tasks"]
+# Files use `import Mathlib` without the module system; silence Lake's warning about it.
+allowNonModules = true
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "v4.37.1"
+
+[leanOptions]
+autoImplicit = false
+relaxedAutoImplicit = false
+pp.unicode.fun = true
+
+[[lean_lib]]
+name = "Basics"
+globs = ["Basics.*"]
+
+[[lean_lib]]
+name = "NumberTheory"
+globs = ["NumberTheory.*"]
+
+[[lean_lib]]
+name = "Analysis"
+globs = ["Analysis.*"]
+
+[[lean_lib]]
+name = "Tasks"
+globs = ["Tasks.*"]
