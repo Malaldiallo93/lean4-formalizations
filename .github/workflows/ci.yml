@@ -1,0 +1,23 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      # Installs the toolchain from `lean-toolchain`, fetches the Mathlib cache and runs
+      # `lake build`. `--wfail` turns any warning into a failure, including `sorry`
+      # outside the `Statement.lean` files (which disable that warning on purpose).
+      - uses: leanprover/lean-action@v1
+        with:
+          build-args: "--wfail"
+      - name: Audit
+        run: lake env lean scripts/Audit.lean
